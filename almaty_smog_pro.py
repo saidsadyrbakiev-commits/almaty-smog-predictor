@@ -12,7 +12,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Цвета для красивого вывода в консоли PyCharm
+
 GREEN = "\033[92m"
 YELLOW = "\033[93m"
 ORANGE = "\033[38;5;208m"
@@ -57,7 +57,7 @@ def fetch_combined_data(lat: float, lon: float, past_days: int = 5) -> list[dict
     air = fetch_json(f"https://air-quality-api.open-meteo.com/v1/air-quality?{air_params}")["hourly"]
     weather = fetch_json(f"https://api.open-meteo.com/v1/forecast?{weather_params}")["hourly"]
 
-    # Индексируем погоду по времени для точного совпадения
+   
     w_map = {}
     for i, t in enumerate(weather["time"]):
         w_map[t] = {
@@ -147,7 +147,7 @@ def train_live_models(records: list[dict]):
         X, y_reg, y_cls, test_size=0.25, random_state=42
     )
 
-    # Модель 1: Линейная регрессия (прогноз точного значения PM2.5)
+   
     reg_model = make_pipeline(StandardScaler(), LinearRegression())
     reg_model.fit(X_train, y_reg_train)
     reg_preds = np.clip(reg_model.predict(X_test), 0, None)
